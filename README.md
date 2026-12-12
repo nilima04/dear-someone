@@ -39,7 +39,7 @@ Because it's a one-time event, nobody signs up to an empty app. Every new letter
 - Users can't set a packet's status themselves (column-level grants). Sealing goes through `seal_packet()`, which re-checks length, the deadline and contact info on the server.
 - You can only heart, report or "keep talking" with someone who's actually your match.
 
-All of this is tested against a real Postgres instance: wrong-domain signups, reading other people's packets, editing after sealing, sneaking in phone numbers or @handles, and email visibility before and after both people opt in.
+All of this is tested. I ran the full event with 500 fake students, doing every action as the student themselves so the database's own security rules apply: signups, sealing, matching, reveal day, connecting, blocking and seven kinds of attacks. **32 of 32 checks pass. [See the test cases →](simulation/RESULTS.md)**
 
 **Privacy by default.**
 - Photos are re-encoded on the server, which strips hidden metadata like GPS location. They're stored privately and shown through links that expire after an hour.
@@ -60,6 +60,7 @@ A fake-data generator lets you stress-test it: `python match.py --fake 500`.
 web/          Next.js app (pages, API routes, components)
 supabase/     schema.sql (tables, security rules, functions) + admin.sql
 matching/     match.py (algorithm) + fake_people.py (test data)
+simulation/   500-student end-to-end test of the whole event (./run.sh)
 docs/         SETUP.md: full setup and launch guide
 ```
 
